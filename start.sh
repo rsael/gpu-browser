@@ -49,14 +49,22 @@ cat > /tmp/Caddyfile <<CF
 			reverse_proxy 127.0.0.1:8090
 		}
 		handle_path /novnc/* {
-			reverse_proxy 127.0.0.1:6080
+			reverse_proxy 127.0.0.1:6080 {
+				transport http {
+					keepalive off
+				}
+			}
 		}
 		handle_path /status/* {
 			root * /status
 			file_server
 		}
 		handle {
-			reverse_proxy 127.0.0.1:8081
+			reverse_proxy 127.0.0.1:8081 {
+				transport http {
+					keepalive off
+				}
+			}
 		}
 	}
 }

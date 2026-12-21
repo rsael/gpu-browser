@@ -8,7 +8,7 @@ IDLE = float(os.environ.get("IDLE_MIN", "15")) * 60
 last_seen = T0
 POD, KEY = os.environ.get("RUNPOD_POD_ID"), os.environ.get("RUNPOD_API_KEY")
 
-def viewers():  # established TCP connections into the stream servers (Selkies 8081, noVNC 6080)
+def viewers():  # open stream connections into Selkies (8081) / noVNC (6080); Caddy keeps no idle ones (keepalive off)
     n = 0
     for f in ("/proc/net/tcp", "/proc/net/tcp6"):
         try:
