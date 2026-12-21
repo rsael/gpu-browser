@@ -12,7 +12,7 @@ for i in $(seq 50); do [ -e /tmp/.X11-unix/X0 ] && break; sleep 0.1; done
 selkies resize "$RES" >/dev/null 2>&1; log "screen up"
 openbox >/dev/null 2>&1 &
 # Selkies: WebSocket streaming on localhost:8081, the login is Caddy's.
-selkies --port=8081 --enable-https=false --enable-basic-auth=false --encoder=h264enc --framerate=60 \
+LD_PRELOAD=/opt/gb/libnvgpufilter.so NVGPUFILTER_DEBUG=1 selkies --port=8081 --enable-https=false --enable-basic-auth=false --encoder=h264enc --framerate=60 \
   --enable-resize=true >$S/selkies.log 2>&1 &
 ( while true; do
     google-chrome $GPU_FLAGS --no-sandbox --test-type --no-first-run --no-default-browser-check --disable-dev-shm-usage \

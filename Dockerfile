@@ -1,5 +1,10 @@
 # Throwaway GPU Chrome desktop for RunPod: Chrome on a virtual screen, streamed with Selkies (noVNC as fallback),
 # behind a login, with a self-shutdown timer.
+FROM debian:bookworm-slim AS shim
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev
+COPY nvgpufilter.c /src/
+RUN gcc -O2 -shared -fPIC -Wall -o /src/libnvgpufilter.so /src/nvgpufilter.c -ldl
+
 FROM debian:bookworm-slim
 ARG SELKIES_VERSION=2.3.1
 ENV DEBIAN_FRONTEND=noninteractive NVIDIA_VISIBLE_DEVICES=all NVIDIA_DRIVER_CAPABILITIES=all \
@@ -13,6 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && apt-get install -y --no-install-recommends /tmp/chrome.deb /tmp/selkies.deb \
  && rm -rf /tmp/*.deb /var/lib/apt/lists/*
 COPY start.sh gpu_report.py control.py /opt/gb/
+COPY --from=shim /src/libnvgpufilter.so /opt/gb/
 RUN chmod +x /opt/gb/start.sh
 EXPOSE 3000
 CMD ["/opt/gb/start.sh"]
