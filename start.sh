@@ -2,7 +2,7 @@
 # Starts the virtual screen, Chrome, the VNC stream and a password-protected web front on :3000.
 T0=$(date +%s); S=/status; mkdir -p $S $XDG_DATA_HOME; log(){ echo "[$(( $(date +%s)-T0 ))s] $*" | tee -a $S/boot.txt; }
 : "${PASSWORD:?set PASSWORD}"; USER_NAME=${CUSTOM_USER:-gamer}; RES=${RESOLUTION:-1920x1080}
-START_URL=${START_URL:-chrome://gpu}
+START_URL=${START_URL:-https://webgpureport.org/}
 GPU_FLAGS=${GPU_FLAGS:---ignore-gpu-blocklist --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface --enable-unsafe-webgpu}
 log "boot"
 Xvfb :0 -screen 0 ${RES}x24 -nolisten tcp -ac >/dev/null 2>&1 &
